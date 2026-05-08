@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top left,#ff8fb1 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#ff5f95 0%,transparent 30%),
+    linear-gradient(135deg,#ff9a9e,#fbc2eb,#f6d365);
+    background-size:cover;
+    color:white;
+    position:relative;
+}
+
+/* ===== Floating Hearts ===== */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    bottom:-40px;
+    color:rgba(255,255,255,0.8);
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ===== Main Container ===== */
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px 14px;
+}
+
+/* ===== Glass Card ===== */
+
+.card{
+    width:100%;
+    max-width:950px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-radius:30px;
+    padding:45px 35px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    animation:cardShow 1.3s ease;
+}
+
+@keyframes cardShow{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== Heading ===== */
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:5rem;
+    line-height:1.1;
+    margin-bottom:10px;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+
+    to{
+        text-shadow:0 0 30px #ff4d88;
+    }
+}
+
+.subtitle{
+    font-size:1.1rem;
+    font-weight:400;
+    line-height:1.9;
+    opacity:0.95;
+    max-width:800px;
+    margin:0 auto 35px;
+}
+
+/* ===== Message Grid ===== */
+
+.message-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+    margin-top:10px;
+}
+
+/* ===== Message Cards ===== */
+
+.message{
+    position:relative;
+    overflow:hidden;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:22px;
+    padding:24px 20px;
+    transition:0.5s ease;
+    opacity:0;
+    transform:translateY(35px);
+}
+
+.message::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+    );
+    transition:0.7s;
+}
+
+.message:hover::before{
+    left:100%;
+}
+
+.message:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 8px 25px rgba(255,255,255,0.2);
+}
+
+.message h3{
+    font-size:1.2rem;
+    margin-bottom:10px;
+}
+
+.message p{
+    font-size:0.95rem;
+    line-height:1.7;
+    opacity:0.95;
+}
+
+/* ===== Love Button ===== */
+
+.love-btn{
+    margin-top:35px;
+    border:none;
+    padding:16px 36px;
+    border-radius:50px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    background:white;
+    color:#ff4d88;
+    transition:0.4s;
+    box-shadow:0 6px 20px rgba(255,255,255,0.25);
+}
+
+.love-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px rgba(255,255,255,0.8);
+}
+
+.love-btn:active{
+    transform:scale(0.95);
+}
+
+/* ===== Signature ===== */
+
+.signature{
+    margin-top:40px;
+    font-family:'Great Vibes',cursive;
+    font-size:3rem;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* ===== Popup ===== */
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    opacity:0;
+    visibility:hidden;
+    transition:0.4s;
+    z-index:1000;
+}
+
+.popup.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.popup-content{
+    width:100%;
+    max-width:420px;
+    background:white;
+    color:#ff4d88;
+    border-radius:25px;
+    padding:35px 25px;
+    text-align:center;
+    transform:scale(0.7);
+    transition:0.4s;
+}
+
+.popup.active .popup-content{
+    transform:scale(1);
+}
+
+.popup h2{
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.popup p{
+    line-height:1.8;
+    color:#444;
+}
+
+.popup button{
+    margin-top:25px;
+    border:none;
+    padding:12px 24px;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media(max-width:768px){
+
+    .container{
+        padding:14px;
+        align-items:flex-start;
+    }
+
+    .card{
+        padding:30px 20px;
+        border-radius:24px;
+        margin-top:20px;
+        margin-bottom:20px;
+    }
+
+    .title{
+        font-size:3.5rem;
+    }
+
+    .subtitle{
+        font-size:0.98rem;
+        line-height:1.8;
+        margin-bottom:28px;
+    }
+
+    .message-grid{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .message{
+        padding:20px;
+    }
+
+    .message h3{
+        font-size:1.05rem;
+    }
+
+    .message p{
+        font-size:0.92rem;
+    }
+
+    .love-btn{
+        width:100%;
+        padding:16px;
+        font-size:1rem;
+    }
+
+    .signature{
+        font-size:2.3rem;
+        line-height:1.3;
+    }
+
+    .popup-content{
+        padding:30px 20px;
+    }
+
+    .popup h2{
+        font-size:1.6rem;
+    }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+
+@media(max-width:420px){
+
+    .title{
+        font-size:2.8rem;
+    }
+
+    .subtitle{
+        font-size:0.9rem;
+    }
+
+    .signature{
+        font-size:2rem;
+    }
+
+    .message{
+        border-radius:18px;
+    }
+
+    .card{
+        padding:25px 16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1 class="title">My Love ❤️</h1>
+
+        <p class="subtitle">
+            Thank you for the loveee, time, effort, care, and happiness you always give me.  
+            You make my life sweeter, brighter, and more beautiful every single day.  
+            I appreciate every moment with you and I’m so lucky to have you in my life.
+        </p>
+
+        <div class="message-grid">
+
+            <div class="message">
+                <h3>💖 Thank You</h3>
+                <p>
+                    Thank you for always being there for me through every happy and difficult moment.
+                </p>
+            </div>
+
+            <div class="message">
+                <h3>🌸 My Happiness</h3>
+                <p>
+                    Your smile gives me peace, comfort, and happiness that no one else can ever replace.
+                </p>
+            </div>
+
+            <div class="message">
+                <h3>✨ My Favorite Person</h3>
+                <p>
+                    Out of everyone in this world, my heart still chooses you every single day.
+                </p>
+            </div>
+
+            <div class="message">
+                <h3>🥺 Forever Grateful</h3>
+                <p>
+                    I appreciate all your patience, understanding, love, and effort more than words can explain.
+                </p>
+            </div>
+
+            <div class="message">
+                <h3>💞 Endless Love</h3>
+                <p>
+                    I hope our love continues to grow stronger, sweeter, and more beautiful forever.
+                </p>
+            </div>
+
+            <div class="message">
+                <h3>❤️ You Are My Home</h3>
+                <p>
+                    No matter where life takes me, my heart will always find comfort in you.
+                </p>
+            </div>
+
+        </div>
+
+        <button class="love-btn" onclick="openPopup()">
+            Click For Surprise 💌
+        </button>
+
+        <div class="signature">
+            — From Grepil Gwapo 💖
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+
+        <h2>I Love You ❤️</h2>
+
+        <p>
+            Thank you for loving me genuinely and making my life so much happier.  
+            You are my sweetest blessing and my forever favorite person.
+        </p>
+
+        <button onclick="closePopup()">
+            Close 💕
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+/* ===== Floating Hearts ===== */
+
+const heartsContainer = document.querySelector('.hearts');
+
+function createHeart(){
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+    heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,250);
+
+/* ===== Fade Animation ===== */
+
+const messages = document.querySelectorAll('.message');
+
+messages.forEach((msg,index)=>{
+
+    setTimeout(()=>{
+
+        msg.style.transition = "1s";
+
+        msg.style.opacity = "1";
+
+        msg.style.transform = "translateY(0)";
+
+    },index * 250);
+
+});
+
+/* ===== Popup ===== */
+
+function openPopup(){
+
+    document.getElementById('popup').classList.add('active');
+
+}
+
+function closePopup(){
+
+    document.getElementById('popup').classList.remove('active');
+
+}
+
+/* ===== Close popup when outside clicked ===== */
+
+document.getElementById('popup').addEventListener('click',function(e){
+
+    if(e.target.id === 'popup'){
+
+        closePopup();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
